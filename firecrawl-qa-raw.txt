@@ -1,0 +1,27 @@
+===== What is Temporal in JavaScript and can you use it with the new operator?
+
+Q: What is Temporal in JavaScript and can you use it with the new operator?
+A [extractive]: You cannot use it with the new operator or invoke the Temporal object as a function. You cannot use it with the new operator or invoke the Temporal.Now object as a function. When constructing a ZonedDateTime with Temporal.ZonedDateTime.from or when updating it using the with method, you can prevent this exception by using the offset option to decide whether the offset or the time zone identifier "wins": use Use the offset to calculate the exact time. You can read the Representing dates & times guide for the Temporal object, and the Temporal cookbook for snippets that implement common use cases including how to migrate from Date to Temporal . In the end, the best solution is to build a new API from scratch, which is what Temporal is. An instant can be interpreted in a time zone which is the system time zone Temporal.Now.timeZoneId https://developer.mozilla.org/e
+Sources:
+  - https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Temporal
+  - https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Temporal/Now
+  - https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Temporal/ZonedDateTime
+
+===== What is the difference between Temporal.PlainDate and Temporal.ZonedDateTime?
+
+Q: What is the difference between Temporal.PlainDate and Temporal.ZonedDateTime?
+A [extractive]: The classes can be grouped as such: - Representing a time duration a difference between two time points : Temporal.Duration - Representing a time point: - Representing a unique instant in history: - As a timestamp: Temporal.Instant - As a date-time component combination paired with a time zone: Temporal.ZonedDateTime - Representing a time-zone-unaware date/time which are all prefixed with "Plain" : - Date year, month, day + time hour, minute, second, millisecond, microsecond, Description A ZonedDateTime functions as a bridge between an exact time and a wall-clock time: it simultaneously represents an instant in history like a Temporal.Instant and a local, wall-clock time like a Temporal.PlainDateTime . ZonedDateTime is the only Temporal class that is time zone-aware. The addition of a time zone makes ZonedDateTime objects have important behavior differences from Temporal.PlainDateTime objects. Tell us why. - See full compatibility - Learn more The Temporal.Duration object represents a difference between two time points, which can be used in date/time arithmetic. The time zone is used to convert between the instant and the local time, and the calendar system is used to interpret the local time.
+Sources:
+  - https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Temporal
+  - https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Temporal/ZonedDateTime
+  - https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Temporal/ZonedDateTime/from
+  - https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Temporal/Duration
+
+===== How do I create a Temporal.Instant from epoch milliseconds?
+
+Q: How do I create a Temporal.Instant from epoch milliseconds?
+A [extractive]: Using Temporal.Instant.fromEpochMilliseconds jsCopy const instant = Temporal.Instant.fromEpochMilliseconds 0 ; console.log instant.toString ; // 1970-01-01T00:00:00Z const vostok1Liftoff = Temporal.Instant.fromEpochMilliseconds -275248380000 ; console.log vostok1Liftoff.toString ; // 1961-04-12T06:07:00Z const sts1Liftoff = Temporal.Instant.fromEpochMilliseconds 355924804000 ; console.log sts1Liftoff.toString ; // 1981-04-12T12:00:04Z Syntax jsCopy Temporal.Instant.fromEpochMilliseconds epochMilliseconds n-US/docs/Web/JavaScript/Reference/Global Objects/Date/toTemporalInstant method, which should be preferred over other methods such as Temporal.Instant.fromEpochMilliseconds because the former involves less user code and may be more optimized. You can also convert from Temporal.Instant to Date using its epoch milliseconds, such as new Date instant.epochMilliseconds . See also - Temporal.Instant - Temporal.Instant.prototype.epochMilliseconds - Temporal.Instant.from - Temporal.Instant.fromEpochNanoseconds - Date.prototype.toTemporalInstant
+Sources:
+  - https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Temporal/Instant/fromEpochMilliseconds
+  - https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Temporal/Instant
+

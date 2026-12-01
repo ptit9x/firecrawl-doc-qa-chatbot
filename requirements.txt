@@ -1,0 +1,5 @@
+httpx
+readability-lxml
+markdownify
+rank_bm25
+firecrawl-py
