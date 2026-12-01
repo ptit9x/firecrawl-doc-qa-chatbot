@@ -1,5 +1,6 @@
 httpx
 readability-lxml
 markdownify
+beautifulsoup4
 rank_bm25
 firecrawl-py
